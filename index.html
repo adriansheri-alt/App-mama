@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FBFAF6">
+<title>Para ti, Mami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF6;
+    --paper: #FFFFFF;
+    --ink: #1A1715;
+    --ink-2: #5A554F;
+    --ink-3: #9B968D;
+    --line: #ECE7DC;
+    --line-2: #F2EEE3;
+    --accent: #B59A78;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "ss02";
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  input, textarea { font-size: 16px; font-family: inherit; }
+
+.container {
+max-width: 480px;
+margin: 0 auto;
+padding-bottom: 92px;
+min-height: 100dvh;
+}
+
+.mono {
+font-family: ‘Geist Mono’, monospace;
+font-size: 10px;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+}
+
+.header {
+padding: 56px 24px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.header-date { color: var(–ink-3); }
+.header-day { color: var(–accent); }
+
+.view {
+display: none;
+padding: 0 24px;
+animation: fadeUp 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.view.active { display: block; }
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(8px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow { color: var(–accent); margin-bottom: 12px; }
+
+h1.title {
+font-size: 32px;
+font-weight: 300;
+line-height: 1.1;
+letter-spacing: -0.025em;
+color: var(–ink);
+margin-bottom: 32px;
+}
+
+.photo {
+width: 100%;
+aspect-ratio: 4 / 5;
+border-radius: 4px;
+overflow: hidden;
+margin-bottom: 16px;
+border: 1px solid var(–line);
+position: relative;
+}
+.photo::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(180deg, transparent 60%, rgba(26,23,21,0.04) 100%);
+pointer-events: none;
+}
+
+.photo-caption { margin-bottom: 32px; }
+.photo-caption .meta { color: var(–ink-3); margin-bottom: 4px; }
+.photo-caption .place { color: var(–ink); font-size: 14px; }
+
+.message {
+margin-bottom: 32px;
+padding: 28px 0;
+border-top: 1px solid var(–line);
+border-bottom: 1px solid var(–line);
+}
+.message-text {
+font-size: 17px;
+line-height: 1.55;
+color: var(–ink);
+margin-bottom: 16px;
+font-weight: 300;
+letter-spacing: -0.005em;
+}
+.message-text strong {
+color: var(–ink);
+font-weight: 500;
+}
+.message-author { color: var(–ink-3); }
+
+.actions {
+display: flex;
+gap: 12px;
+margin-bottom: 48px;
+}
+.btn-icon {
+width: 46px;
+height: 46px;
+border-radius: 50%;
+border: 1px solid var(–line);
+background: var(–paper);
+color: var(–ink-2);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s;
+flex-shrink: 0;
+}
+.btn-icon.active {
+background: var(–ink);
+border-color: var(–ink);
+color: var(–paper);
+}
+.btn-primary {
+flex: 1;
+padding: 14px;
+background: var(–ink);
+color: var(–paper);
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-family: inherit;
+font-size: 14px;
+font-weight: 500;
+letter-spacing: 0.005em;
+transition: opacity 0.2s;
+}
+.btn-primary:active { opacity: 0.8; }
+
+.section-eyebrow { color: var(–accent); margin-bottom: 16px; }
+
+.recent { margin-bottom: 32px; }
+.memory-row {
+display: flex;
+gap: 16px;
+align-items: center;
+padding: 14px 0;
+border-bottom: 1px solid var(–line-2);
+cursor: pointer;
+}
+.memory-row:last-child { border-bottom: none; }
+.memory-thumb {
+width: 56px;
+height: 56px;
+border-radius: 4px;
+overflow: hidden;
+flex-shrink: 0;
+border: 1px solid var(–line);
+}
+.memory-info { flex: 1; min-width: 0; }
+.memory-info .title-sm {
+font-weight: 500;
+color: var(–ink);
+font-size: 14px;
+letter-spacing: -0.005em;
+}
+.memory-info .meta { color: var(–ink-3); margin-top: 3px; }
+.memory-arrow { color: var(–ink-3); font-size: 16px; }
+
+.album { margin-bottom: 36px; }
+.album-header {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+margin-bottom: 14px;
+}
+.album-title {
+font-size: 18px;
+font-weight: 500;
+color: var(–ink);
+letter-spacing: -0.015em;
+}
+.album-count { color: var(–ink-3); }
+.album-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 6px;
+}
+.album-grid .photo {
+aspect-ratio: 1;
+margin: 0;
+}
+
+.letter {
+background: var(–paper);
+border: 1px solid var(–line);
+border-radius: 4px;
+padding: 24px;
+margin-bottom: 12px;
+cursor: pointer;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+.letter:active { transform: scale(0.99); }
+.letter-meta {
+display: flex;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+.letter-from { color: var(–accent); }
+.letter-date { color: var(–ink-3); }
+.letter-title {
+font-size: 19px;
+font-weight: 500;
+color: var(–ink);
+margin-bottom: 12px;
+letter-spacing: -0.015em;
+}
+.letter-preview {
+font-size: 14px;
+color: var(–ink-2);
+line-height: 1.55;
+font-weight: 300;
+}
+.letter-cta {
+color: var(–ink-2);
+margin-top: 14px;
+display: inline-block;
+}
+
+.nav {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(251, 250, 246, 0.92);
+backdrop-filter: blur(20px) saturate(140%);
+-webkit-backdrop-filter: blur(20px) saturate(140%);
+border-top: 1px solid var(–line);
+z-index: 50;
+}
+.nav-inner {
+max-width: 480px;
+margin: 0 auto;
+display: flex;
+padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+}
+.nav-btn {
+flex: 1;
+background: none;
+border: none;
+cursor: pointer;
+color: var(–ink-3);
+font-family: inherit;
+padding: 4px 0;
+transition: color 0.3s;
+}
+.nav-btn.active { color: var(–ink); }
+.nav-dot {
+width: 4px;
+height: 4px;
+border-radius: 50%;
+background: transparent;
+margin: 0 auto 6px;
+transition: background 0.3s;
+}
+.nav-btn.active .nav-dot { background: var(–accent); }
+
+/* Placeholders gradiente — sin dependencia de red */
+.ph-1 { background: linear-gradient(135deg, #EFE7D6 0%, #C8B89C 100%); }
+.ph-2 { background: linear-gradient(135deg, #E5DCC8 0%, #B5A085 100%); }
+.ph-3 { background: linear-gradient(135deg, #F0E8D8 0%, #D2C0A2 100%); }
+.ph-4 { background: linear-gradient(135deg, #E8E2D2 0%, #BCAE94 100%); }
+.ph-5 { background: linear-gradient(135deg, #DDD3BE 0%, #A89878 100%); }
+.ph-6 { background: linear-gradient(135deg, #ECE3CF 0%, #C7B594 100%); }
+</style>
+
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <span class="mono header-date" id="today-date">VIERNES · 8 DE MAYO</span>
+    <span class="mono header-day">Día 1</span>
+  </header>
+
+  <!-- HOY -->
+
+  <section class="view active" id="view-home">
+    <div class="eyebrow mono">La memoria de hoy</div>
+    <h1 class="title">Aquel cumpleaños en que canté para ti</h1>
+
+```
+<div class="photo ph-2"></div>
+<div class="photo-caption">
+  <div class="mono meta">OCTUBRE · 2014</div>
+  <div class="place">Casa de Cumbres · 50 años</div>
+</div>
+
+<div class="message">
+  <p class="message-text">Te canté <strong>"Tú de qué vas"</strong> de Franco de Vita y nunca olvidaré tu cara. El video se perdió, pero el momento sigue aquí, contigo, conmigo, vivo. Esta app es para que esas memorias nunca más se pierdan.</p>
+  <div class="mono message-author">— Adrián</div>
+</div>
+
+<div class="actions">
+  <button class="btn-icon" data-action="fav" aria-label="Guardar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+  </button>
+  <button class="btn-primary">Leer la historia completa</button>
+</div>
+
+<div class="recent">
+  <div class="section-eyebrow mono">Memorias recientes</div>
+  <div class="memory-row">
+    <div class="memory-thumb ph-1"></div>
+    <div class="memory-info">
+      <div class="title-sm">Tu boda con Graham</div>
+      <div class="mono meta">MARZO · 2018</div>
+    </div>
+    <span class="memory-arrow">→</span>
+  </div>
+  <div class="memory-row">
+    <div class="memory-thumb ph-3"></div>
+    <div class="memory-info">
+      <div class="title-sm">Cuando nació Alana</div>
+      <div class="mono meta">JUNIO · 2019</div>
+    </div>
+    <span class="memory-arrow">→</span>
+  </div>
+  <div class="memory-row">
+    <div class="memory-thumb ph-4"></div>
+    <div class="memory-info">
+      <div class="title-sm">Verano en Italia</div>
+      <div class="mono meta">JULIO · 2023</div>
+    </div>
+    <span class="memory-arrow">→</span>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- GALERIA -->
+
+  <section class="view" id="view-galeria">
+    <div class="eyebrow mono">Tu galería</div>
+    <h1 class="title">Todo lo que hemos vivido juntos</h1>
+
+```
+<div class="album">
+  <div class="album-header">
+    <h3 class="album-title">Mami y Adrián</h3>
+    <span class="mono album-count">12 fotos</span>
+  </div>
+  <div class="album-grid">
+    <div class="photo ph-1"></div>
+    <div class="photo ph-2"></div>
+    <div class="photo ph-3"></div>
+    <div class="photo ph-4"></div>
+    <div class="photo ph-5"></div>
+    <div class="photo ph-6"></div>
+  </div>
+</div>
+
+<div class="album">
+  <div class="album-header">
+    <h3 class="album-title">Mami y Nicole</h3>
+    <span class="mono album-count">8 fotos</span>
+  </div>
+  <div class="album-grid">
+    <div class="photo ph-3"></div>
+    <div class="photo ph-1"></div>
+    <div class="photo ph-5"></div>
+  </div>
+</div>
+
+<div class="album">
+  <div class="album-header">
+    <h3 class="album-title">Familia completa</h3>
+    <span class="mono album-count">15 fotos</span>
+  </div>
+  <div class="album-grid">
+    <div class="photo ph-4"></div>
+    <div class="photo ph-2"></div>
+    <div class="photo ph-6"></div>
+    <div class="photo ph-1"></div>
+    <div class="photo ph-3"></div>
+    <div class="photo ph-5"></div>
+  </div>
+</div>
+
+<div class="album">
+  <div class="album-header">
+    <h3 class="album-title">Alana y Alisa</h3>
+    <span class="mono album-count">6 fotos</span>
+  </div>
+  <div class="album-grid">
+    <div class="photo ph-3"></div>
+    <div class="photo ph-6"></div>
+    <div class="photo ph-1"></div>
+  </div>
+</div>
+
+<div class="album">
+  <div class="album-header">
+    <h3 class="album-title">Tus viajes</h3>
+    <span class="mono album-count">22 fotos</span>
+  </div>
+  <div class="album-grid">
+    <div class="photo ph-5"></div>
+    <div class="photo ph-2"></div>
+    <div class="photo ph-4"></div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- CARTAS -->
+
+  <section class="view" id="view-cartas">
+    <div class="eyebrow mono">Cartas para ti</div>
+    <h1 class="title">Lo que queremos decirte</h1>
+
+```
+<div class="letter">
+  <div class="letter-meta">
+    <span class="mono letter-from">De Adrián</span>
+    <span class="mono letter-date">10 · MAYO</span>
+  </div>
+  <div class="letter-title">Gracias, Mami</div>
+  <p class="letter-preview">Hay días en que pienso en ti y me llena el pecho una gratitud que no cabe en palabras. Por las noches sin dormir cuando éramos niños, por enseñarnos el valor del trabajo...</p>
+  <div class="mono letter-cta">Leer completa →</div>
+</div>
+
+<div class="letter">
+  <div class="letter-meta">
+    <span class="mono letter-from">De Nicole</span>
+    <span class="mono letter-date">10 · MAYO</span>
+  </div>
+  <div class="letter-title">Mi primera maestra</div>
+  <p class="letter-preview">Todo lo que sé de ser mujer fuerte lo aprendí mirándote. Sin que me dieras lecciones, solo viviendo, mostrándome cómo se hace...</p>
+  <div class="mono letter-cta">Leer completa →</div>
+</div>
+
+<div class="letter">
+  <div class="letter-meta">
+    <span class="mono letter-from">De Adrián</span>
+    <span class="mono letter-date">JUNIO · 2023</span>
+  </div>
+  <div class="letter-title">Aquel verano en Italia</div>
+  <p class="letter-preview">Te acuerdas del helado que pediste en Florencia, el de pistache, y cómo te reíste cuando se te cayó al piso después del primer bocado...</p>
+  <div class="mono letter-cta">Leer completa →</div>
+</div>
+```
+
+  </section>
+
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-view="home">
+      <div class="nav-dot"></div>
+      <div class="mono">Hoy</div>
+    </button>
+    <button class="nav-btn" data-view="galeria">
+      <div class="nav-dot"></div>
+      <div class="mono">Galería</div>
+    </button>
+    <button class="nav-btn" data-view="cartas">
+      <div class="nav-dot"></div>
+      <div class="mono">Cartas</div>
+    </button>
+  </div>
+</nav>
+
+<script>
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('view-' + view).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-action="fav"]').forEach(btn => {
+    btn.addEventListener('click', () => btn.classList.toggle('active'));
+  });
+
+  function localDateStr() {
+    const d = new Date();
+    var dias = ['DOMINGO','LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO'];
+    var meses = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+    return dias[d.getDay()] + ' · ' + d.getDate() + ' DE ' + meses[d.getMonth()];
+  }
+  document.getElementById('today-date').textContent = localDateStr();
+</script>
+
+</body>
+</html>
